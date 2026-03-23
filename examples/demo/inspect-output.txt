@@ -1,0 +1,38 @@
+Run: run-2026-03-23-demo
+Workflow: plan-implement-review
+Status: completed
+Created: 2026-03-23T01:29:16.612Z
+Updated: 2026-03-23T01:29:16.903Z
+Current step: (none)
+
+Task:
+Smoke hardening task
+
+Git:
+Git context unavailable
+
+Steps:
+- plan (planner)
+  status: completed
+  result: completed
+  attempts: 1
+  retries used: 0
+  output: artifacts/plan.md
+  duration: 0ms
+  summary: Dry run preview for plan
+  strategy: stdin
+  command: claude [dry-run]
+  timeout: false
+  changed files: (none)
+- implement (implementer)
+  status: completed
+  result: completed
+  attempts: 1
+  retries used: 0
+  output: artifacts/implementation.md
+  duration: 0ms
+  summary: Dry run preview for implement
+  strategy: stdin
+  command: codex [dry-run]
+  timeout: false
+  changed files: (none)

@@ -1,0 +1,59 @@
+# Example workflow for auditing an area, applying a focused fix, and verifying it.
+version: 1
+name: audit-fix-verify
+description: Audit an existing codebase area, apply a focused fix, review it, verify it, and hand off the result.
+defaults:
+  approvalMode: on-failure
+contextFiles:
+  - context/project-brief.md
+  - context/coding-standards.md
+steps:
+  - id: audit
+    name: Audit the target area
+    role: reviewer
+    mode: sequential
+    prompt: prompts/reviewer.md
+    output: audit.md
+
+  - id: fix
+    name: Apply the fix
+    role: implementer
+    mode: sequential
+    prompt: prompts/implementer.md
+    input:
+      - step: audit
+    output: fix.md
+    retries: 1
+
+  - id: review
+    name: Review the fix
+    role: reviewer
+    mode: sequential
+    prompt: prompts/reviewer.md
+    input:
+      - step: audit
+      - step: fix
+    output: review.md
+
+  - id: verify
+    name: Verify the fix
+    role: qa
+    mode: sequential
+    prompt: prompts/qa.md
+    input:
+      - step: audit
+      - step: fix
+      - step: review
+    output: verify.md
+
+  - id: finalize
+    name: Finalize the audit
+    role: finalizer
+    mode: sequential
+    prompt: prompts/finalizer.md
+    input:
+      - step: audit
+      - step: fix
+      - step: review
+      - step: verify
+    output: final.md

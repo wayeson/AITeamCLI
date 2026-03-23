@@ -1,0 +1,55 @@
+# Example workflow copied from the built-in starter template.
+# Use this when you want a plan, an implementation pass, a review, and a final handoff.
+version: 1
+name: plan-implement-review
+description: Plan a software task, implement it, review it, and produce a final handoff.
+defaults:
+  approvalMode: on-failure
+contextFiles:
+  - context/project-brief.md
+  - context/coding-standards.md
+steps:
+  - id: plan
+    name: Plan the work
+    role: planner
+    mode: sequential
+    prompt: prompts/planner.md
+    output: plan.md
+
+  - id: implement
+    name: Implement the task
+    role: implementer
+    mode: sequential
+    prompt: prompts/implementer.md
+    input:
+      - step: plan
+    output: implementation.md
+    retries: 1
+
+  - id: review
+    name: Review the implementation
+    role: reviewer
+    mode: sequential
+    prompt: prompts/reviewer.md
+    input:
+      - step: plan
+      - step: implement
+    output: review.md
+    reviewLoop:
+      targetStep: implement
+      maxLoops: 2
+      trigger:
+        mode: keyword
+        value: "AI_TEAM_DECISION: NEEDS_CHANGES"
+        approvalValue: "AI_TEAM_DECISION: APPROVED"
+
+  - id: finalize
+    name: Finalize the handoff
+    role: finalizer
+    mode: sequential
+    prompt: prompts/finalizer.md
+    input:
+      - step: plan
+      - step: implement
+      - step: review
+    output: final.md

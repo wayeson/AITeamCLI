@@ -1,0 +1,175 @@
+# Starter role definitions for a new workspace.
+# The commands below are examples only. Replace them with installed AI CLIs or wrapper scripts,
+# then run `aiteam doctor` before trusting a non-dry workflow run.
+roles:
+  planner:
+    prompt: prompts/planner.md
+    adapter:
+      type: shell
+      command: claude
+      args: []
+      env: {}
+      # Switch to `file` plus `commandTemplate` if your CLI works better with prompt files.
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: claude
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  architect:
+    prompt: prompts/architect.md
+    adapter:
+      type: shell
+      command: claude
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: claude
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  implementer:
+    prompt: prompts/implementer.md
+    adapter:
+      type: shell
+      command: codex
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: codex
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: false
+      allowWrite: true
+      allowShell: true
+    timeoutMs: 300000
+    env: {}
+    cwdStrategy: project
+    # Keep this list narrow. `aiteam doctor` warns when write rules are confusing or overly broad.
+    allowedPaths:
+      - src/**
+      - tests/**
+      - package.json
+      - README.md
+    deniedPaths:
+      - .git/**
+      - .aiteam/**
+    maxRetries: 1
+
+  reviewer:
+    prompt: prompts/reviewer.md
+    adapter:
+      type: shell
+      command: claude
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: claude
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  qa:
+    prompt: prompts/qa.md
+    adapter:
+      type: shell
+      command: gemini
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: gemini
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths:
+      - tests/**
+      - package.json
+    deniedPaths:
+      - .aiteam/**
+    maxRetries: 1
+
+  designer:
+    prompt: prompts/designer.md
+    adapter:
+      type: shell
+      command: gemini
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: gemini
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  finalizer:
+    prompt: prompts/finalizer.md
+    adapter:
+      type: shell
+      command: claude
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: claude
+      notes: Update this command to match an installed AI CLI before running real workflows.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0

@@ -1,0 +1,21 @@
+# AITeam CLI workspace config.
+# Run `aiteam validate` for schema checks and `aiteam doctor` after roles point at real commands.
+version: 1
+workspaceDir: .aiteam
+# Set the workflow you expect to run most often. Built-ins live in .aiteam/workflows/.
+defaultWorkflow: plan-implement-review
+defaultContextFiles:
+  - context/project-brief.md
+  - context/coding-standards.md
+logLevel: info
+safety:
+  # Keep empty to defer to per-role path rules. Add patterns here to set a workspace-wide write scope.
+  allowPaths: []
+  denyPaths:
+    - .git/**
+    - .aiteam/**
+  maxReviewLoops: 2
+  requireApprovalFor:
+    destructiveChanges: true
+    dependencyChanges: true
+    outsideAllowedPaths: true

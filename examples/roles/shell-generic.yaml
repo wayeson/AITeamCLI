@@ -1,0 +1,71 @@
+roles:
+  planner:
+    prompt: prompts/planner.md
+    adapter:
+      type: shell
+      command: planner-cli
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Generic shell example. Replace planner-cli with a real command in PATH.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  implementer:
+    prompt: prompts/implementer.md
+    adapter:
+      type: shell
+      command: implementer-cli
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} --prompt-file {{prompt_file}}"
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Uses a prompt file template instead of assuming stdin support.
+    permissions:
+      readOnly: false
+      allowWrite: true
+      allowShell: true
+    timeoutMs: 300000
+    env: {}
+    cwdStrategy: project
+    allowedPaths:
+      - src/**
+      - tests/**
+    deniedPaths:
+      - .git/**
+      - .aiteam/**
+    maxRetries: 1
+
+  reviewer:
+    prompt: prompts/reviewer.md
+    adapter:
+      type: shell
+      command: reviewer-cli
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Reviewer remains read-only by default.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0

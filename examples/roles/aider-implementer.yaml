@@ -1,0 +1,29 @@
+roles:
+  implementer:
+    prompt: prompts/implementer.md
+    adapter:
+      type: shell
+      command: scripts/aider-wrapper.sh
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} {{prompt_file}}"
+      expectedMode: interactive
+      successExitCodes: [0]
+      preset: aider
+      notes: Aider often needs a wrapper script to normalize headless execution for workflow runs.
+    permissions:
+      readOnly: false
+      allowWrite: true
+      allowShell: true
+    timeoutMs: 300000
+    env: {}
+    cwdStrategy: project
+    allowedPaths:
+      - src/**
+      - tests/**
+      - package.json
+    deniedPaths:
+      - .git/**
+      - .aiteam/**
+    maxRetries: 1

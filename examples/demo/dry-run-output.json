@@ -1,0 +1,27 @@
+{
+  "runId": "run-2026-03-23-demo",
+  "workflow": "plan-implement-review",
+  "status": "completed",
+  "runDir": "/tmp/aiteam-demo/.aiteam/runs/run-2026-03-23-demo",
+  "dryRun": true,
+  "steps": [
+    {
+      "id": "plan",
+      "role": "planner",
+      "status": "completed",
+      "result": "completed",
+      "output": "artifacts/plan.md",
+      "commandPreview": "claude [dry-run]",
+      "strategy": "stdin"
+    },
+    {
+      "id": "implement",
+      "role": "implementer",
+      "status": "completed",
+      "result": "completed",
+      "output": "artifacts/implementation.md",
+      "commandPreview": "codex [dry-run]",
+      "strategy": "stdin"
+    }
+  ]
+}

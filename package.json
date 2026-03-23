@@ -1,0 +1,73 @@
+{
+  "name": "aiteam",
+  "version": "0.1.0",
+  "description": "Shell-first role-based orchestration CLI for multi-AI developer workflows",
+  "type": "module",
+  "bin": {
+    "aiteam": "./dist/cli/index.js"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "dist",
+    "docs",
+    "examples",
+    "RELEASING.md",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "dev": "tsx src/cli/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke:cli": "node scripts/smoke-cli.mjs",
+    "smoke:workspace": "node scripts/smoke-workspace.mjs",
+    "pack:check": "npm pack --dry-run --cache .npm-cache",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "cli",
+    "ai",
+    "ai-cli",
+    "developer-tooling",
+    "terminal",
+    "shell-first",
+    "workflow-driven",
+    "role-based",
+    "orchestration",
+    "workflow",
+    "coding-agents",
+    "multi-model",
+    "automation",
+    "typescript"
+  ],
+  "author": "AITeam CLI contributors",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "execa": "^9.6.0",
+    "fs-extra": "^11.3.0",
+    "js-yaml": "^4.1.0",
+    "pino": "^9.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.19.15",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

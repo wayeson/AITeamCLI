@@ -1,0 +1,72 @@
+# Example workflow for product-minded work where design and architecture matter before implementation.
+version: 1
+name: spec-design-build
+description: Turn a product-oriented task into a concrete design and implementation handoff.
+defaults:
+  approvalMode: on-failure
+contextFiles:
+  - context/project-brief.md
+  - context/coding-standards.md
+steps:
+  - id: plan
+    name: Clarify the product goal
+    role: planner
+    mode: sequential
+    prompt: prompts/planner.md
+    output: plan.md
+
+  - id: design
+    name: Shape the UX and product approach
+    role: designer
+    mode: sequential
+    prompt: prompts/designer.md
+    input:
+      - step: plan
+    output: design.md
+
+  - id: architecture
+    name: Define the implementation shape
+    role: architect
+    mode: sequential
+    prompt: prompts/architect.md
+    input:
+      - step: plan
+      - step: design
+    output: architecture.md
+
+  - id: build
+    name: Build the feature
+    role: implementer
+    mode: sequential
+    prompt: prompts/implementer.md
+    input:
+      - step: plan
+      - step: design
+      - step: architecture
+    output: build.md
+    retries: 1
+
+  - id: review
+    name: Review the build
+    role: reviewer
+    mode: sequential
+    prompt: prompts/reviewer.md
+    input:
+      - step: plan
+      - step: design
+      - step: architecture
+      - step: build
+    output: review.md
+
+  - id: finalize
+    name: Finalize the handoff
+    role: finalizer
+    mode: sequential
+    prompt: prompts/finalizer.md
+    input:
+      - step: plan
+      - step: design
+      - step: architecture
+      - step: build
+      - step: review
+    output: final.md

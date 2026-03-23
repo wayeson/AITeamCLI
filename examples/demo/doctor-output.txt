@@ -1,0 +1,11 @@
+[PASS] Workspace loaded from /tmp/aiteam-demo/.aiteam
+[PASS] Run directory exists: /tmp/aiteam-demo/.aiteam/runs
+[PASS] Role "planner" command resolved: claude
+[WARN] Role "planner" headless compatibility is unknown.
+       Fix: Update this command to match an installed AI CLI before running real workflows.
+[PASS] Role "implementer" command resolved: codex
+[WARN] Role "implementer" headless compatibility is unknown.
+       Fix: Update this command to match an installed AI CLI before running real workflows.
+[FAIL] Role "qa" command "gemini" was not found in PATH.
+       Fix: Install the CLI, use an absolute command path, or update roles.yaml.
+Doctor summary: 4 pass, 2 warn, 1 fail

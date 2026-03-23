@@ -1,0 +1,76 @@
+# Conservative starter config for teams that want narrow write scope and explicit wrapper usage.
+# Replace the wrapper paths with scripts or commands available on your machine.
+roles:
+  planner:
+    prompt: prompts/planner.md
+    adapter:
+      type: shell
+      command: examples/wrappers/prompt-file-wrapper.sh
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} {{prompt_file}}"
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Wrapper-based planner example with prompt-file delivery.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  implementer:
+    prompt: prompts/implementer.md
+    adapter:
+      type: shell
+      command: examples/wrappers/prompt-file-wrapper.sh
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} {{prompt_file}}"
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Safer implementer example that assumes you normalize provider flags in a wrapper.
+    permissions:
+      readOnly: false
+      allowWrite: true
+      allowShell: true
+    timeoutMs: 300000
+    env: {}
+    cwdStrategy: project
+    allowedPaths:
+      - src/**
+      - tests/**
+      - README.md
+    deniedPaths:
+      - .git/**
+      - .aiteam/**
+    maxRetries: 1
+
+  reviewer:
+    prompt: prompts/reviewer.md
+    adapter:
+      type: shell
+      command: examples/wrappers/prompt-file-wrapper.sh
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} {{prompt_file}}"
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Read-only reviewer example with the same wrapper contract.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0

@@ -1,0 +1,74 @@
+roles:
+  planner:
+    prompt: prompts/planner.md
+    adapter:
+      type: shell
+      command: claude
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: claude
+      notes: Verify the installed Claude CLI version supports unattended stdin execution.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  implementer:
+    prompt: prompts/implementer.md
+    adapter:
+      type: shell
+      command: codex
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: codex
+      notes: Confirm the installed Codex CLI flags before running a non-dry workflow.
+    permissions:
+      readOnly: false
+      allowWrite: true
+      allowShell: true
+    timeoutMs: 300000
+    env: {}
+    cwdStrategy: project
+    allowedPaths:
+      - src/**
+      - tests/**
+      - README.md
+    deniedPaths:
+      - .git/**
+      - .aiteam/**
+    maxRetries: 1
+
+  reviewer:
+    prompt: prompts/reviewer.md
+    adapter:
+      type: shell
+      command: gemini
+      args: []
+      env: {}
+      promptTransport: stdin
+      expectedMode: unknown
+      successExitCodes: [0]
+      preset: gemini
+      notes: Gemini CLI behavior varies; confirm headless support before using it in automation.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0

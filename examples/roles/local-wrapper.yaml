@@ -1,0 +1,51 @@
+roles:
+  planner:
+    prompt: prompts/planner.md
+    adapter:
+      type: shell
+      command: scripts/aiteam-planner
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} --prompt-file {{prompt_file}} --task {{task}}"
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Local wrapper scripts are often the safest way to normalize provider-specific flags.
+    permissions:
+      readOnly: true
+      allowWrite: false
+      allowShell: true
+    timeoutMs: 180000
+    env: {}
+    cwdStrategy: project
+    allowedPaths: []
+    deniedPaths: []
+    maxRetries: 0
+
+  implementer:
+    prompt: prompts/implementer.md
+    adapter:
+      type: shell
+      command: scripts/aiteam-implementer
+      args: []
+      env: {}
+      promptTransport: file
+      commandTemplate: "{{cmd}} --input {{prompt_file}}"
+      expectedMode: headless
+      successExitCodes: [0]
+      notes: Wrapper scripts keep AITeam CLI shell-first while moving provider quirks out of workflow YAML.
+    permissions:
+      readOnly: false
+      allowWrite: true
+      allowShell: true
+    timeoutMs: 300000
+    env: {}
+    cwdStrategy: project
+    allowedPaths:
+      - src/**
+      - tests/**
+      - README.md
+    deniedPaths:
+      - .git/**
+      - .aiteam/**
+    maxRetries: 1

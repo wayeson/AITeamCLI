@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.aiteam/
+.npm-cache/
+coverage/
+*.log

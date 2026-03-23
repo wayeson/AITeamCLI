@@ -1,0 +1,18 @@
+.aiteam/
+  runs/
+    run-2026-03-23-demo/
+      run.json
+      state.json
+      task.md
+      report.md
+      approvals/
+      artifacts/
+        plan.md
+        implementation.md
+        review.md
+        final.md
+      inputs/
+      prompts/
+      transcripts/
+      logs/
+        orchestrator.log
